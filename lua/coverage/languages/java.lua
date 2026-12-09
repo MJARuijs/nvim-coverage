@@ -48,6 +48,9 @@ M.load = function(callback)
 
 	-- Global stats
 	-- obtains the total counters
+	if jacoco.report == nil then
+		return
+	end
 	local counter = assert(jacoco.report.counter, "not able to readjacoco.report.counter")
 
 	local global_lines = get_attr_by_type_name(counter, "LINE")
